@@ -26,7 +26,7 @@ The same list opens in Fillux with <kbd>?</kbd> or the keyboard button at the bo
 | Shift ~ | Curvature: click points, the curve runs through them; Alt-click = corner |
 | + / − | Add / delete an anchor on a selected path |
 | Shift C | Anchor Point: corner ↔ smooth, drag = pull out handles |
-| \ | Line Segment: click point after point; near a corner it takes it (top corners too) |
+| &#92; | Line Segment: click point after point; near a corner it takes it (top corners too) |
 | D | 2D mode: draw flat on the floor, seen from above (again: back to the 3D view) |
 | Line: Shift / click first point | Straight along X, Y or Z / close the line |
 | Line: Enter, double-click, Esc | Done (Backspace: take the last point back) |

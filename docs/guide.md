@@ -38,7 +38,7 @@ Press <kbd>1</kbd> for 2D, <kbd>2</kbd> for Iso 30°, <kbd>3</kbd> for Front and
 | Ellipse | <kbd>L</kbd> | Drag. Shift: a circle. Alt: from the centre |
 | Pen | <kbd>P</kbd> | Click for a corner, drag for a curve, click the first point to close |
 | Curvature | <kbd>⇧ ~</kbd> | Click points and the curve runs through them. Alt-click: a corner |
-| Line Segment | <kbd>\</kbd> | Click point after point |
+| Line Segment | <kbd>&#92;</kbd> | Click point after point |
 | Ball | toolbar | Drag a round solid. Shift: a perfect ball |
 
 Press <kbd>Enter</kbd> while using the Pen to leave the path open: it stays a line, and arrives in Figma as a real stroke.
