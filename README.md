@@ -10,6 +10,12 @@ A Figma plugin for drawing vector shapes and turning them into flat, isometric 3
 </p>
 <p align="center"><sub>Both pictures were drawn in Fillux.</sub></p>
 
+<p align="center">
+  <img src="docs/images/sound.png" width="48%" alt="A giant record as a stage, with a speaker, an amplifier, a drum, keys and a microphone on it">
+  <img src="docs/images/desk.png" width="48%" alt="A design desk: brushes in a jar, a ruler, a fan of colour swatches, pencils, tape and a set square">
+</p>
+<p align="center"><sub>Style examples for the spray and pattern fills. These two were made with code, not drawn in Fillux.</sub></p>
+
 Draw a shape, drag to give it thickness, shape it further, and colour each side on its own. Place it in Figma as clean
 vector layers, and open it again whenever you want to change it.
 
