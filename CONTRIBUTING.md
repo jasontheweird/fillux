@@ -13,6 +13,7 @@ npm install
 npm run build       # makes dist/, which manifest.json points at
 npm test            # builds, then runs every test
 npm run typecheck
+npm run pack        # makes release/fillux-plugin.zip, the download for a release
 npm run harness     # makes test/.harness.html: the plugin window in your browser, without Figma
 ```
 

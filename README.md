@@ -36,8 +36,22 @@ vector layers, and open it again whenever you want to change it.
 
 ## Install
 
-The Community version is waiting for Figma's review. Until then, install Fillux from this repository. You need the
-[Figma desktop app](https://www.figma.com/downloads/) and [Node.js](https://nodejs.org) 20 or newer.
+**[⬇ Download Fillux](https://github.com/jasontheweird/fillux/releases/latest/download/fillux-plugin.zip)**
+
+1. Unzip it, and move the `Fillux` folder somewhere it can stay, such as Documents.
+2. In the [Figma desktop app](https://www.figma.com/downloads/), open any design file and choose **Plugins → Development → Import plugin from manifest…**
+3. Pick `manifest.json` in that folder.
+
+That's all. Run it any time from **Plugins → Development → Fillux**.
+
+To update, download it again, replace the files in the folder, then close Fillux and open it again.
+
+A one-click install will come with the Figma Community version, which is waiting for Figma's review.
+
+<details>
+<summary>Build it from the source instead</summary>
+
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
 git clone https://github.com/jasontheweird/fillux.git
@@ -46,13 +60,9 @@ npm install
 npm run build
 ```
 
-Then, in the Figma desktop app, with a design file open:
+Then import the `manifest.json` in the `fillux` folder, as in step 2 above.
 
-1. Choose **Plugins → Development → Import plugin from manifest…**
-2. Pick the `manifest.json` in the `fillux` folder.
-3. Run it from **Plugins → Development → Fillux**.
-
-To update, run `git pull`, `npm install` and `npm run build`, then close Fillux and open it again.
+</details>
 
 ## Your first drawing
 
