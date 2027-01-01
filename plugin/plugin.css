@@ -1,0 +1,74 @@
+/* The editor dressed for Figma: the plugin bar in its header, and the buttons that mean nothing in a plugin window hidden. */
+#figmabar { margin-left: auto; display: flex; align-items: center; gap: 6px; padding-right: 10px; font: 500 12px Inter, system-ui, sans-serif; color: var(--mute); }
+#figmabar button { height: 26px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--chrome); color: inherit; font: inherit; cursor: pointer; }
+#figmabar button:hover { color: var(--ink, #222); }
+#figmabar button[hidden] { display: none; }
+#fb-mode { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+body:not(.booted) > * { visibility: hidden; }
+/* no download or clipboard in a plugin window, no library server */
+#filepanel .row3 { display: none !important; }
+.figmaedge { position: fixed; z-index: 9999; touch-action: none; }
+.figmaedge.left, .figmaedge.right { top: 0; bottom: 20px; width: 8px; cursor: ew-resize; }
+.figmaedge.left { left: 0; } .figmaedge.right { right: 0; }
+.figmaedge.bottom { left: 20px; right: 20px; bottom: 0; height: 8px; cursor: ns-resize; }
+.figmaedge.bottom-left, .figmaedge.bottom-right { bottom: 0; width: 20px; height: 20px; }
+.figmaedge.bottom-left { left: 0; cursor: nesw-resize; }
+.figmaedge.bottom-right { right: 0; cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, var(--line) 50%, var(--line) 60%, transparent 60%, transparent 70%, var(--line) 70%, var(--line) 80%, transparent 80%); }
+.figmaedge:hover:not(.bottom-right), body.resizing .figmaedge:active:not(.bottom-right) { background: rgba(13,153,255,.35); }
+body.resizing #view { pointer-events: none; }
+
+/* ---------- Figma dark theme: the plugin window dressed like Figma's own dark UI ----------
+   Values from Figma's dark UI: panels #2C2C2C, canvas #1E1E1E, fields #383838, borders #444444, white text at
+   100 / 70 / 40 %, selection blue #0D99FF, Inter 11–12 px. Later in the page than the editor's own skins, so it wins. */
+:root {
+  --fg-bg: #2c2c2c; --fg-canvas: #1e1e1e; --fg-field: #383838; --fg-hover: #444444; --fg-border: #444444;
+  --fg-text: #ffffff; --fg-text2: rgba(255,255,255,.7); --fg-text3: rgba(255,255,255,.4); --fg-blue: #0d99ff;
+  --ground: var(--fg-canvas); --chrome: var(--fg-bg); --raised: var(--fg-field); --blockhead: var(--fg-field);
+  --line: var(--fg-border); --ink: var(--fg-text); --mute: var(--fg-text2); --faint: var(--fg-text3);
+  --sel: var(--fg-blue); --tan: var(--fg-blue); --cmd: var(--fg-blue); --cmd-bg: rgba(13,153,255,.2); --brand-bg: rgba(13,153,255,.2);
+  --ui: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+html, body { background: var(--fg-canvas); color: var(--fg-text); font-family: var(--ui); }
+header { background: var(--fg-bg); border-bottom: 1px solid var(--fg-border); }
+header .brandbox { background: var(--fg-bg); width: auto; padding: 0 14px; gap: 8px; justify-content: flex-start; }
+.panel, #toolbar, #dock .panel, #viewbar, #status, #keysheet { background: var(--fg-bg); border-color: var(--fg-border); color: var(--fg-text); }
+.panel .head { background: var(--fg-bg); color: var(--fg-text); border-color: var(--fg-border); }
+button, input, select, textarea { color: var(--fg-text); background: var(--fg-field); border-color: transparent; border-radius: 5px; font-family: var(--ui); }
+button:hover { background: var(--fg-hover); }
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--fg-blue); outline-offset: -1px; }
+button[aria-pressed=true] { background: rgba(13,153,255,.2); }
+#view .grid line { stroke: #ffffff12; } #view .grid line.axis { stroke: #ffffff2a; }
+body.mode2d #view { background: var(--fg-canvas); }
+#alignto-toggle, #alignto-toggle[aria-pressed=true] { background: var(--fg-field); border-color: transparent; }
+/* icons: Figma's light-on-dark greys */
+#dock .ic-face.n2 { fill: #e6e6e6; stroke: #e6e6e6; }
+#dock .ic-face.n0 { fill: #b3b3b3; stroke: #b3b3b3; }
+#dock .ic-face.n1 { fill: #8c8c8c; stroke: #8c8c8c; }
+#dock .ic-flat { fill: #b3b3b3; }
+#fillpanel .swatches button, #fillpanel .cp-now { border-color: #ffffff26; }
+/* the plugin bar */
+#figmabar { font: 500 11px var(--ui); color: var(--fg-text2); }
+#figmabar button { background: var(--fg-field); border-color: transparent; border-radius: 5px; color: var(--fg-text); }
+#figmabar button:hover { background: var(--fg-hover); }
+#save { background: var(--fg-blue) !important; color: #fff !important; border-color: transparent; }
+#save:hover { background: #0b85dd !important; }
+/* the Fi mark next to the name */
+.fi-logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: var(--fg-blue); color: #fff; font: 700 11px/1 var(--ui); letter-spacing: -.02em; flex: none; }
+.fi-name { font: 600 12px var(--ui); color: var(--fg-text); white-space: nowrap; }
+/* the Camera button (hold Tab: the web figure's stage) frames figures for the web; it means nothing in Figma */
+#camera { display: none !important; }
+/* the free-turn disc inside the rotate rings (rotate-ui.ts), in Figma's blue  */
+.rotdisc { fill: rgba(13,153,255,.06); stroke: rgba(13,153,255,.45); }
+.rotdisc.on { fill: rgba(13,153,255,.16); }
+/* a quieter grid */
+#view .grid line { stroke: #ffffff08; } #view .grid line.axis { stroke: #ffffff16; }
+/* minimized: only the header bar shows (plugin-ui.ts setCollapsed) */
+body.collapsed > *:not(header) { display: none !important; }
+body.collapsed header { position: fixed; inset: 0; height: 40px; }
+body.collapsed #fb-mode { max-width: 120px; }
+/* minimize sits at the far right, right under the close button of Figma's own title bar */
+header { position: relative; }
+#figmabar { padding-right: 48px; }
+#figmabar #fb-min { position: absolute; right: 8px; top: 7px; min-width: 30px; font-size: 14px; }

@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fillux harness</title>
+<style>body{margin:0;font:12px system-ui}#bar{padding:6px;background:#eee}iframe{border:0;width:1200px;height:780px;display:block}</style></head>
+<body><div id="bar">Fake Figma sandbox · <span id="log">loading…</span></div>
+<iframe id="ui" sandbox="allow-scripts"></iframe>
+<script>
+// Plays the plugin main thread (plugin/code.ts) for the plugin window. The iframe is sandboxed, so its origin is "null"
+// as in Figma. `npm run harness` writes test/.harness.html with dist/ui.html embedded (open that file in a browser).
+const UI_HTML = /*UI_HTML*/"";
+const ui = document.getElementById('ui');
+window.events = []; window.places = []; window.selected = null;
+const log = (m) => { document.getElementById('log').textContent = m; window.events.push(m); };
+const post = (m) => ui.contentWindow.postMessage({ pluginMessage: m }, '*');
+window.sendToUi = post;
+addEventListener('message', (e) => {
+  const m = e.data && e.data.pluginMessage; if (!m) return;
+  log('from ui: ' + m.type);
+  (window.times ||= {})[m.type] ??= Math.round(performance.now() - window.t0);
+  if (m.type === 'storage-get') post({ type: 'storage', items: window.stored || {} });
+  if (m.type === 'storage-set') window.stored = m.items;
+  if (m.type === 'ready') post(window.selected ? { type: 'open', doc: window.selected.doc, name: window.selected.name } : { type: 'new' });
+  if (m.type === 'place') {
+    window.places.push({ name: m.name, svg: m.svg, hasDoc: m.svg.includes('<metadata id="fillux-doc">') });
+    post({ type: 'placed', name: m.name, replaced: window.places.length > 1 });
+  }
+});
+window.t0 = performance.now();
+ui.srcdoc = UI_HTML;
+</script></body></html>

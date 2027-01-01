@@ -1,0 +1,11 @@
+{
+  "name": "Fillux",
+  "id": "1714561873495329070",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "relaunchButtons": [{ "command": "edit", "name": "Edit in Fillux" }]
+}
