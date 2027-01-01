@@ -40,3 +40,9 @@ test("Shift steps by 15°; hand-set ends survive checking and shading, and a bad
   assert.equal(cleanGradient({ ...G, line: [0, 1] })!.line, undefined);
   assert.equal(along([[0, 0], [10, 0]], [20, 5]).t, 1);
 });
+
+test("gradient markup holds numbers and colours only, whatever it is given", () => {
+  const sneaky = '0"/><image onerror="alert(1)"/>' as unknown as number;
+  const out = gradientDef("a", { angle: 0, stops: [{ at: sneaky, color: sneaky as unknown as string }, { at: 1, color: "#0000FF" }], line: [sneaky, 0, 1, 1] });
+  assert.ok(!out.includes("onerror"), out);
+});

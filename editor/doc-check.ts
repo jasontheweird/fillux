@@ -26,6 +26,14 @@ function pathProblems(path: unknown, at: string): string[] {
   return out;
 }
 
+/** The gradient and pattern of something in a file, rebuilt from their checked values: nothing else the file holds goes on to be drawn. */
+function cleanPaint<T extends { gradient?: unknown; pattern?: unknown }>(o: T): T {
+  const { gradient: g, pattern: p, ...rest } = o, gradient = cleanGradient(g), pattern = cleanPattern(p);
+  return { ...rest, ...(gradient ? { gradient } : {}), ...(pattern ? { pattern } : {}) } as T;
+}
+/** A checked document with only the checked values in its fills. */
+export const cleanFills = (doc: Doc): Doc => ({ ...doc, shapes: doc.shapes.map((s) => { const c = cleanPaint(s); return Array.isArray(c.faceFills) ? { ...c, faceFills: c.faceFills.map(cleanPaint) } : c; }) });
+
 export function checkDoc(doc: Doc): string[] {
   const out: string[] = [];
   if (!Array.isArray(doc.shapes) || !doc.shapes.length) return ["no shapes"];
@@ -85,6 +93,7 @@ export function checkDoc(doc: Doc): string[] {
     if (s.group !== undefined && !groupIds.has(s.group)) out.push(`${at}: group ${s.group} is not in groups`);
     if (s.paint && !["color", "gradient"].includes((s.paint as { kind: string }).kind)) out.push(`${at}: paint kind must be color or gradient`);
   });
+  for (const g of doc.groups ?? []) if (typeof g.id !== "number") out.push(`group ${g.id}: id must be a number`);
   for (const g of doc.groups ?? []) if (g.parent !== undefined && !groupIds.has(g.parent)) out.push(`group ${g.id}: parent ${g.parent} is not a group`);
   for (const g of doc.groups ?? []) if (g.clip !== undefined && !Number.isInteger(g.clip)) out.push(`group ${g.id}: clip must be the id of the shape that masks it`);
   if (doc.motion && !["loop", "once"].includes(doc.motion.play)) out.push(`motion.play must be "loop" or "once"`);

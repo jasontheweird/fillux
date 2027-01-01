@@ -52,14 +52,15 @@ export function gradientEnds({ angle, line }: Pick<Gradient, "angle" | "line">):
 
 /**
  * An SVG <linearGradient> for the gradient, by id. `box` ([x0, y0, x1, y1] on screen): the whole object's box, so the
- * gradient runs on across its faces without a step at their seams; without it, each face's own box.
+ * gradient runs on across its faces without a step at their seams; without it, each face's own box. The text goes into the
+ * page as markup, so only numbers and #RRGGBB colours are ever written.
  */
 export function gradientDef(id: string, g: Gradient, box?: readonly [number, number, number, number]): string {
   const [u1, v1, u2, v2] = gradientEnds(g);
-  const at = (u: number, v: number) => (box ? [box[0] + u * (box[2] - box[0]), box[1] + v * (box[3] - box[1])].map((n) => Math.round(n * 100) / 100) : [u, v]);
+  const at = (u: number, v: number) => (box ? [box[0] + u * (box[2] - box[0]), box[1] + v * (box[3] - box[1])].map((n) => Math.round(n * 100) / 100) : [u, v]).map((n) => Number(n) || 0);
   const [x1, y1] = at(u1, v1), [x2, y2] = at(u2, v2);
   return `<linearGradient id="${id}"${box ? ' gradientUnits="userSpaceOnUse"' : ""} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">` +
-    g.stops.map((s) => `<stop offset="${s.at}" stop-color="${s.color}"/>`).join("") + `</linearGradient>`;
+    g.stops.map((s) => `<stop offset="${clamp01(Number(s.at))}" stop-color="${cleanFill(s.color)}"/>`).join("") + `</linearGradient>`;
 }
 
 /** The gradient as CSS (the Fill box's bar and preset swatches), always left to right. */

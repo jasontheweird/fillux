@@ -1,4 +1,4 @@
-import { checkDoc } from "./doc-check";
+import { checkDoc, cleanFills } from "./doc-check";
 import type { Doc } from "./model";
 import { docFromSvg } from "./filled-svg";
 import { keepImagesOf } from "./image-store";
@@ -21,7 +21,7 @@ export function parseDoc(text: string): Doc | string {
   const d = raw as Doc & { title?: string; note?: string };
   const problems = checkDoc(d);
   if (problems.length) return problems.slice(0, 3).join("; ");
-  const { title: _t, note: _n, ...doc } = d;
+  const { title: _t, note: _n, ...doc } = cleanFills(d) as typeof d;
   return ontoFloor({ ...doc, nextId: doc.nextId ?? Math.max(...doc.shapes.map((s) => s.id), ...(doc.groups ?? []).map((g) => g.id)) + 1 });
 }
 
